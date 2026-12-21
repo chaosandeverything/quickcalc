@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam Countdown Timer – Days Until Your Exam | QuickCalc Hub</title>
+<meta name="description" content="Free countdown timer: set the date of your exam or event and see the days, hours, minutes and seconds left. Shareable link, no sign-up.">
+<link rel="canonical" href="https://chaosandeverything.github.io/quickcalc/countdown-timer.html">
+<meta property="og:title" content="Exam Countdown Timer – Days Until Your Exam | QuickCalc Hub">
+<meta property="og:description" content="Free countdown timer: set the date of your exam or event and see the days, hours, minutes and seconds left. Shareable link, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<!-- ADSENSE: paste your AdSense <script> tag here after approval -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the countdown keep running if I close the page?","acceptedAnswer":{"@type":"Answer","text":"Your event date is saved in your browser, so when you come back the countdown continues from the right time."}},{"@type":"Question","name":"Can I share my countdown?","acceptedAnswer":{"@type":"Answer","text":"Yes. After you set a date, copy the share link and anyone who opens it sees the same countdown."}},{"@type":"Question","name":"Which time zone does it use?","acceptedAnswer":{"@type":"Answer","text":"It uses the time zone of your device."}}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html">QuickCalc Hub</a>
+    <nav class="nav"><a href="percentage-calculator.html">Percentage Calculator</a><a href="grade-average-calculator.html">Grade Average Calculator</a><a href="age-calculator.html">Age Calculator</a><a href="word-counter.html">Word & Character Counter</a><a href="countdown-timer.html">Exam Countdown</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<h1>Exam Countdown</h1>
+<p class="lead">Set the date and time of your exam, deadline or event.</p>
+<div class="card">
+  <div class="row"><label>Event name</label><input id="name" placeholder="e.g. Entrance exam"></div>
+  <div class="row"><label>Date &amp; time</label><input id="when" type="datetime-local"></div>
+  <h2 id="title" class="center"></h2>
+  <div class="stats big">
+    <div><b id="d">0</b><span>days</span></div>
+    <div><b id="h">0</b><span>hours</span></div>
+    <div><b id="m">0</b><span>minutes</span></div>
+    <div><b id="sec">0</b><span>seconds</span></div>
+  </div>
+  <button id="share" class="btn ghost">Copy share link</button> <span class="sub" id="msg"></span>
+</div>
+<div class="ad-slot"><!-- ADSENSE: ad unit goes here --></div>
+<section class="content">
+<h2>Stay on track with a countdown</h2>
+<p>Seeing exactly how many days are left makes it easier to plan revision. Set your exam date, then split your study topics across the days remaining.</p>
+<p>A good rule: finish learning new material with at least a week to spare, and use the final days for past papers and review.</p>
+</section>
+<section class="content"><h2>Frequently asked questions</h2><h3>Does the countdown keep running if I close the page?</h3><p>Your event date is saved in your browser, so when you come back the countdown continues from the right time.</p><h3>Can I share my countdown?</h3><p>Yes. After you set a date, copy the share link and anyone who opens it sees the same countdown.</p><h3>Which time zone does it use?</h3><p>It uses the time zone of your device.</p></section>
+<script>
+const nameI=document.getElementById('name'),whenI=document.getElementById('when');
+const q=new URLSearchParams(location.search);
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+nameI.value=q.get('n')||load('cd_n')||'';
+whenI.value=q.get('t')||load('cd_t')||'';
+function tick(){
+ document.getElementById('title').textContent=nameI.value?'Until '+nameI.value:'';
+ if(!whenI.value)return;
+ let ms=new Date(whenI.value)-new Date();
+ if(ms<=0){['d','h','m','sec'].forEach(i=>document.getElementById(i).textContent=0);document.getElementById('title').textContent=(nameI.value||'The event')+' has started. Good luck!';return;}
+ const s=Math.floor(ms/1000);
+ document.getElementById('d').textContent=Math.floor(s/86400);
+ document.getElementById('h').textContent=Math.floor(s%86400/3600);
+ document.getElementById('m').textContent=Math.floor(s%3600/60);
+ document.getElementById('sec').textContent=s%60;
+}
+[nameI,whenI].forEach(i=>i.addEventListener('input',()=>{save('cd_n',nameI.value);save('cd_t',whenI.value);tick();}));
+document.getElementById('share').onclick=()=>{
+ const u=location.origin+location.pathname+'?n='+encodeURIComponent(nameI.value)+'&t='+encodeURIComponent(whenI.value);
+ navigator.clipboard.writeText(u).then(()=>document.getElementById('msg').textContent='Link copied!',()=>prompt('Copy this link:',u));
+};
+setInterval(tick,1000);tick();
+</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></p>
+    <p>© 2026 QuickCalc Hub. Free tools, no sign-up.</p>
+  </div>
+</footer>
+</body>
+</html>

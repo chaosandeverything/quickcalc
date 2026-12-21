@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade Average Calculator (/20 or /100) – Weighted | QuickCalc Hub</title>
+<meta name="description" content="Free weighted grade average calculator for students. Add your courses, grades and credits or coefficients to get your average on a /20 or /100 scale.">
+<link rel="canonical" href="https://chaosandeverything.github.io/quickcalc/grade-average-calculator.html">
+<meta property="og:title" content="Grade Average Calculator (/20 or /100) – Weighted | QuickCalc Hub">
+<meta property="og:description" content="Free weighted grade average calculator for students. Add your courses, grades and credits or coefficients to get your average on a /20 or /100 scale.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<!-- ADSENSE: paste your AdSense <script> tag here after approval -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a weighted average?","acceptedAnswer":{"@type":"Answer","text":"Each grade is multiplied by its weight (coefficient or credits), the results are added up, and the total is divided by the sum of the weights. Courses with more credits count more."}},{"@type":"Question","name":"Can I use this for grades out of 20?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose the /20 scale. You can also use /100 or any custom maximum."}},{"@type":"Question","name":"What if all my courses have the same weight?","acceptedAnswer":{"@type":"Answer","text":"Leave every weight at 1 and the calculator gives a simple average."}}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html">QuickCalc Hub</a>
+    <nav class="nav"><a href="percentage-calculator.html">Percentage Calculator</a><a href="grade-average-calculator.html">Grade Average Calculator</a><a href="age-calculator.html">Age Calculator</a><a href="word-counter.html">Word & Character Counter</a><a href="countdown-timer.html">Exam Countdown</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<h1>Grade Average Calculator</h1>
+<p class="lead">Add each course with its grade and weight (credits or coefficient) to get your weighted average.</p>
+<div class="card">
+  <div class="row"><label>Grading scale: out of</label>
+  <select id="scale"><option value="20">20</option><option value="100">100</option><option value="10">10</option><option value="4">4</option></select></div>
+  <table class="grades"><thead><tr><th>Course</th><th>Grade</th><th>Weight</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  <button id="add" class="btn ghost">+ Add course</button>
+  <p class="result" id="avg">–</p>
+  <p class="sub" id="pct"></p>
+</div>
+<div class="ad-slot"><!-- ADSENSE: ad unit goes here --></div>
+<section class="content">
+<h2>How to calculate your average</h2>
+<p>Type a course name (optional), the grade you got, and how much that course counts. Universities call this credits, coefficients or weights; they all work the same way here. Your average updates automatically.</p>
+<p>The formula is: <strong>sum of (grade × weight) ÷ sum of weights</strong>. For example, a 14/20 in a 3-credit course and a 16/20 in a 2-credit course gives (14×3 + 16×2) ÷ 5 = 14.8/20.</p>
+<p>Your data stays in your browser and is never uploaded.</p>
+</section>
+<section class="content"><h2>Frequently asked questions</h2><h3>What is a weighted average?</h3><p>Each grade is multiplied by its weight (coefficient or credits), the results are added up, and the total is divided by the sum of the weights. Courses with more credits count more.</p><h3>Can I use this for grades out of 20?</h3><p>Yes. Choose the /20 scale. You can also use /100 or any custom maximum.</p><h3>What if all my courses have the same weight?</h3><p>Leave every weight at 1 and the calculator gives a simple average.</p></section>
+<script>
+const rows=document.getElementById('rows');
+function addRow(n='',g='',w='1'){
+ const tr=document.createElement('tr');
+ tr.innerHTML='<td><input placeholder="e.g. Algorithms" value="'+n+'"></td><td><input type="number" step="any" value="'+g+'"></td><td><input type="number" step="any" min="0" value="'+w+'"></td><td><button class="x" title="Remove">×</button></td>';
+ tr.querySelector('.x').onclick=()=>{tr.remove();calc();};
+ tr.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+ rows.appendChild(tr);
+}
+function calc(){
+ const max=parseFloat(document.getElementById('scale').value);let s=0,ws=0;
+ rows.querySelectorAll('tr').forEach(tr=>{const i=tr.querySelectorAll('input');const g=parseFloat(i[1].value),w=parseFloat(i[2].value);if(!isNaN(g)&&!isNaN(w)&&w>0){s+=g*w;ws+=w;}});
+ if(ws===0){document.getElementById('avg').textContent='–';document.getElementById('pct').textContent='';return;}
+ const a=s/ws;document.getElementById('avg').textContent='Average: '+(Math.round(a*100)/100)+' / '+max;
+ document.getElementById('pct').textContent='That is '+(Math.round(a/max*10000)/100)+'% · total weight '+ws;
+}
+document.getElementById('add').onclick=()=>addRow();
+document.getElementById('scale').onchange=calc;
+addRow();addRow();addRow();
+</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></p>
+    <p>© 2026 QuickCalc Hub. Free tools, no sign-up.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age Calculator – Exact Age in Years, Months, Days | QuickCalc Hub</title>
+<meta name="description" content="Free age calculator: enter your date of birth to get your exact age in years, months and days, total days lived and days until your next birthday.">
+<link rel="canonical" href="https://chaosandeverything.github.io/quickcalc/age-calculator.html">
+<meta property="og:title" content="Age Calculator – Exact Age in Years, Months, Days | QuickCalc Hub">
+<meta property="og:description" content="Free age calculator: enter your date of birth to get your exact age in years, months and days, total days lived and days until your next birthday.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<!-- ADSENSE: paste your AdSense <script> tag here after approval -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is exact age calculated?","acceptedAnswer":{"@type":"Answer","text":"The calculator counts full years since your birth date, then the remaining full months, then the remaining days, accounting for different month lengths and leap years."}},{"@type":"Question","name":"Can I calculate age on a past or future date?","acceptedAnswer":{"@type":"Answer","text":"Yes. Change the 'on this date' field to any date."}},{"@type":"Question","name":"When is my next birthday?","acceptedAnswer":{"@type":"Answer","text":"The calculator shows how many days are left until your next birthday."}}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html">QuickCalc Hub</a>
+    <nav class="nav"><a href="percentage-calculator.html">Percentage Calculator</a><a href="grade-average-calculator.html">Grade Average Calculator</a><a href="age-calculator.html">Age Calculator</a><a href="word-counter.html">Word & Character Counter</a><a href="countdown-timer.html">Exam Countdown</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<h1>Age Calculator</h1>
+<p class="lead">Enter a date of birth to see the exact age.</p>
+<div class="card">
+  <div class="row"><label>Date of birth</label><input id="dob" type="date"></div>
+  <div class="row"><label>Age on this date</label><input id="on" type="date"></div>
+  <p class="result" id="age">–</p>
+  <p class="sub" id="more"></p>
+</div>
+<div class="ad-slot"><!-- ADSENSE: ad unit goes here --></div>
+<section class="content">
+<h2>About this age calculator</h2>
+<p>Forms, applications and exams often ask for your age on a specific date. This tool gives the exact answer in years, months and days, plus the total number of days, weeks and months.</p>
+<p>It handles leap years and months of different lengths correctly. Everything is calculated on your device.</p>
+</section>
+<section class="content"><h2>Frequently asked questions</h2><h3>How is exact age calculated?</h3><p>The calculator counts full years since your birth date, then the remaining full months, then the remaining days, accounting for different month lengths and leap years.</p><h3>Can I calculate age on a past or future date?</h3><p>Yes. Change the 'on this date' field to any date.</p><h3>When is my next birthday?</h3><p>The calculator shows how many days are left until your next birthday.</p></section>
+<script>
+const dob=document.getElementById('dob'),on=document.getElementById('on');
+on.valueAsDate=new Date();
+function calc(){
+ if(!dob.value||!on.value){return;}
+ const b=new Date(dob.value+'T00:00'),t=new Date(on.value+'T00:00');
+ if(t<b){document.getElementById('age').textContent='The date must be after the birth date.';document.getElementById('more').textContent='';return;}
+ let y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();
+ if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate();}
+ if(m<0){y--;m+=12;}
+ document.getElementById('age').textContent=y+' years, '+m+' months, '+d+' days';
+ const days=Math.round((t-b)/86400000);
+ let nb=new Date(t.getFullYear(),b.getMonth(),b.getDate());if(nb<t)nb.setFullYear(t.getFullYear()+1);
+ const left=Math.round((nb-t)/86400000);
+ document.getElementById('more').textContent=days.toLocaleString()+' days · '+Math.floor(days/7).toLocaleString()+' weeks · '+(y*12+m)+' months · next birthday in '+(left===0?'today! 🎉':left+' days');
+}
+dob.addEventListener('input',calc);on.addEventListener('input',calc);
+</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></p>
+    <p>© 2026 QuickCalc Hub. Free tools, no sign-up.</p>
+  </div>
+</footer>
+</body>
+</html>

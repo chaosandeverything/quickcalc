@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentage Calculator – Free & Instant | QuickCalc Hub</title>
+<meta name="description" content="Free percentage calculator: find X% of a number, what percent one number is of another, percentage change and discount prices.">
+<link rel="canonical" href="https://chaosandeverything.github.io/quickcalc/percentage-calculator.html">
+<meta property="og:title" content="Percentage Calculator – Free & Instant | QuickCalc Hub">
+<meta property="og:description" content="Free percentage calculator: find X% of a number, what percent one number is of another, percentage change and discount prices.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<!-- ADSENSE: paste your AdSense <script> tag here after approval -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate a percentage of a number?","acceptedAnswer":{"@type":"Answer","text":"Multiply the number by the percentage and divide by 100. For example, 15% of 200 is 200 \u00d7 15 \u00f7 100 = 30."}},{"@type":"Question","name":"How do I calculate percentage change?","acceptedAnswer":{"@type":"Answer","text":"Subtract the old value from the new value, divide by the old value, then multiply by 100. Going from 50 to 65 is a 30% increase."}},{"@type":"Question","name":"How do I work out a discount price?","acceptedAnswer":{"@type":"Answer","text":"Multiply the original price by (100 \u2212 discount) and divide by 100. A 25% discount on $80 gives $60."}}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html">QuickCalc Hub</a>
+    <nav class="nav"><a href="percentage-calculator.html">Percentage Calculator</a><a href="grade-average-calculator.html">Grade Average Calculator</a><a href="age-calculator.html">Age Calculator</a><a href="word-counter.html">Word & Character Counter</a><a href="countdown-timer.html">Exam Countdown</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<h1>Percentage Calculator</h1>
+<p class="lead">Three quick calculators in one. Type your numbers and the answer appears instantly.</p>
+<div class="card">
+  <h2>What is X% of Y?</h2>
+  <div class="row"><input id="p1a" type="number" placeholder="%"><span>% of</span><input id="p1b" type="number" placeholder="number"></div>
+  <p class="result" id="r1">–</p>
+</div>
+<div class="card">
+  <h2>X is what percent of Y?</h2>
+  <div class="row"><input id="p2a" type="number" placeholder="X"><span>is what % of</span><input id="p2b" type="number" placeholder="Y"></div>
+  <p class="result" id="r2">–</p>
+</div>
+<div class="card">
+  <h2>Percentage change from X to Y</h2>
+  <div class="row"><input id="p3a" type="number" placeholder="from"><span>to</span><input id="p3b" type="number" placeholder="to"></div>
+  <p class="result" id="r3">–</p>
+</div>
+<div class="card">
+  <h2>Discount price</h2>
+  <div class="row"><input id="p4a" type="number" placeholder="price"><span>with</span><input id="p4b" type="number" placeholder="% off"></div>
+  <p class="result" id="r4">–</p>
+</div>
+<div class="ad-slot"><!-- ADSENSE: ad unit goes here --></div>
+<section class="content">
+<h2>How to use this percentage calculator</h2>
+<p>Pick the question you need answered and fill in the two boxes. Results update as you type, and nothing is sent anywhere: all calculations run in your browser.</p>
+<p>Percentages are used everywhere: exam scores, shop discounts, price increases, tips and taxes. This page covers the four most common cases so you don't need to remember the formulas.</p>
+</section>
+<section class="content"><h2>Frequently asked questions</h2><h3>How do I calculate a percentage of a number?</h3><p>Multiply the number by the percentage and divide by 100. For example, 15% of 200 is 200 × 15 ÷ 100 = 30.</p><h3>How do I calculate percentage change?</h3><p>Subtract the old value from the new value, divide by the old value, then multiply by 100. Going from 50 to 65 is a 30% increase.</p><h3>How do I work out a discount price?</h3><p>Multiply the original price by (100 − discount) and divide by 100. A 25% discount on $80 gives $60.</p></section>
+<script>
+const $=id=>document.getElementById(id);
+const f=n=>Number.isFinite(n)?(Math.round(n*10000)/10000).toLocaleString():'–';
+function calc(){
+ const a1=parseFloat($('p1a').value),b1=parseFloat($('p1b').value);
+ $('r1').textContent=isNaN(a1)||isNaN(b1)?'–':f(a1*b1/100);
+ const a2=parseFloat($('p2a').value),b2=parseFloat($('p2b').value);
+ $('r2').textContent=isNaN(a2)||isNaN(b2)||b2===0?'–':f(a2/b2*100)+'%';
+ const a3=parseFloat($('p3a').value),b3=parseFloat($('p3b').value);
+ if(isNaN(a3)||isNaN(b3)||a3===0)$('r3').textContent='–';
+ else{const c=(b3-a3)/Math.abs(a3)*100;$('r3').textContent=(c>=0?'+':'')+f(c)+'% ('+(c>=0?'increase':'decrease')+')';}
+ const a4=parseFloat($('p4a').value),b4=parseFloat($('p4b').value);
+ $('r4').textContent=isNaN(a4)||isNaN(b4)?'–':'New price: '+f(a4*(100-b4)/100)+' (you save '+f(a4*b4/100)+')';
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></p>
+    <p>© 2026 QuickCalc Hub. Free tools, no sign-up.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Counter & Character Counter (Arabic + English) | QuickCalc Hub</title>
+<meta name="description" content="Free online word counter and character counter. Counts words, characters, sentences, paragraphs and reading time. Works with Arabic and English text.">
+<link rel="canonical" href="https://chaosandeverything.github.io/quickcalc/word-counter.html">
+<meta property="og:title" content="Word Counter & Character Counter (Arabic + English) | QuickCalc Hub">
+<meta property="og:description" content="Free online word counter and character counter. Counts words, characters, sentences, paragraphs and reading time. Works with Arabic and English text.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<!-- ADSENSE: paste your AdSense <script> tag here after approval -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the word counter work with Arabic?","acceptedAnswer":{"@type":"Answer","text":"Yes. Words are counted by spaces and punctuation, so Arabic, English and mixed text all work."}},{"@type":"Question","name":"How is reading time estimated?","acceptedAnswer":{"@type":"Answer","text":"Reading time assumes about 200 words per minute, a common average for adults reading on screen."}},{"@type":"Question","name":"Is my text saved or uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Your text never leaves your browser."}}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html">QuickCalc Hub</a>
+    <nav class="nav"><a href="percentage-calculator.html">Percentage Calculator</a><a href="grade-average-calculator.html">Grade Average Calculator</a><a href="age-calculator.html">Age Calculator</a><a href="word-counter.html">Word & Character Counter</a><a href="countdown-timer.html">Exam Countdown</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<h1>Word &amp; Character Counter</h1>
+<p class="lead">Paste or type your text below. Counts update live.</p>
+<div class="card">
+  <textarea id="txt" rows="10" placeholder="Start typing or paste your text here..."></textarea>
+  <div class="stats">
+    <div><b id="w">0</b><span>words</span></div>
+    <div><b id="c">0</b><span>characters</span></div>
+    <div><b id="cn">0</b><span>without spaces</span></div>
+    <div><b id="s">0</b><span>sentences</span></div>
+    <div><b id="p">0</b><span>paragraphs</span></div>
+    <div><b id="rt">0 min</b><span>reading time</span></div>
+  </div>
+  <button id="clr" class="btn ghost">Clear</button>
+</div>
+<div class="ad-slot"><!-- ADSENSE: ad unit goes here --></div>
+<section class="content">
+<h2>Why use a word counter?</h2>
+<p>Essays, assignments, applications and social media posts often have word or character limits. This counter helps you stay within them, whether you write in English, Arabic, or both.</p>
+<p>It also estimates reading time, which is useful for speeches, presentations and blog posts.</p>
+</section>
+<section class="content"><h2>Frequently asked questions</h2><h3>Does the word counter work with Arabic?</h3><p>Yes. Words are counted by spaces and punctuation, so Arabic, English and mixed text all work.</p><h3>How is reading time estimated?</h3><p>Reading time assumes about 200 words per minute, a common average for adults reading on screen.</p><h3>Is my text saved or uploaded?</h3><p>No. Your text never leaves your browser.</p></section>
+<script>
+const t=document.getElementById('txt');
+function calc(){
+ const v=t.value;
+ const words=(v.match(/[\p{L}\p{N}][\p{L}\p{N}'’\-]*/gu)||[]).length;
+ document.getElementById('w').textContent=words.toLocaleString();
+ document.getElementById('c').textContent=[...v].length.toLocaleString();
+ document.getElementById('cn').textContent=[...v.replace(/\s/g,'')].length.toLocaleString();
+ document.getElementById('s').textContent=(v.match(/[^.!?؟\n]+[.!?؟]+/g)||[]).length+(/[^.!?؟\s]\s*$/.test(v)?1:0);
+ document.getElementById('p').textContent=v.split(/\n\s*\n/).filter(x=>x.trim()).length;
+ const m=words/200;document.getElementById('rt').textContent=m<1&&words>0?'< 1 min':Math.round(m)+' min';
+}
+t.addEventListener('input',calc);
+document.getElementById('clr').onclick=()=>{t.value='';calc();};
+</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></p>
+    <p>© 2026 QuickCalc Hub. Free tools, no sign-up.</p>
+  </div>
+</footer>
+</body>
+</html>
